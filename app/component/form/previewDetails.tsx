@@ -60,7 +60,7 @@ export const PreviewDetails = ({
         </div>
       </div>
       <div className="flex flex-col justify-between">
-        <div className="border-b border-gray-300 justify-between border-dashed">
+        <div className="border-b border-[#314159] justify-between border-dashed">
           <InvoiceDetailsPreview {...invoiceDetails} onClick={onClick} />
         </div>
         <div className="">

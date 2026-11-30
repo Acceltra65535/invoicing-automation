@@ -56,7 +56,7 @@ export const InvoiceTermsPreview: React.FC<
 
   return (
     <div
-      className="border-b border-gray-300 pt-3.5 pb-2.5 px-10 border-dashed group cursor-pointer relative"
+      className="border-b border-[#314159] pt-3.5 pb-2.5 px-10 border-dashed group cursor-pointer relative"
       onClick={() => onClick && onClick("5")}
     >
       {!!onClick && (
@@ -147,7 +147,7 @@ export const InvoiceTermsPreview: React.FC<
 
             {/* Right: PAGE#, ISSUE DATE, DUE DATE (no PKG) + JIS X 0510 QR & PDF417 2D codes */}
             <div className="flex flex-col items-end shrink-0">
-              <div className="w-[132px] space-y-1 mb-1.5">
+              <div className="w-[150px] space-y-1 mb-1.5">
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] text-neutral-400 font-semibold uppercase w-[60px] shrink-0">
                     PAGE

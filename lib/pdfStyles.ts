@@ -58,6 +58,8 @@ export const pdfUtils = StyleSheet.create({
     borderBottom: { borderBottom: `1px solid ${colors.gray300}`, borderBottomStyle: 'dashed', },
     borderLeft: { borderLeft: `1px solid ${colors.gray300}`, borderLeftStyle: 'dashed', },
     borderRight: { borderRight: `1px solid ${colors.gray300}`, borderRightStyle: 'dashed', },
+    emphasizedBorderTop: { borderTop: '1px solid #314159', borderTopStyle: 'dashed', },
+    emphasizedBorderBottom: { borderBottom: '1px solid #314159', borderBottomStyle: 'dashed', },
     flexRowItemCenter: {
         display: 'flex',
         alignItems: 'center',

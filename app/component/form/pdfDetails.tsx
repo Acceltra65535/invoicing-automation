@@ -34,7 +34,7 @@ export const PdfDetails = ({
       style={{
         display: "flex",
         flexDirection: "row",
-        ...pdfUtils.borderTop,
+        ...pdfUtils.emphasizedBorderTop,
         ...pdfUtils.borderBottom,
       }}
     >
@@ -42,7 +42,7 @@ export const PdfDetails = ({
       <CompanyDetailsPdf {...companyDetails} />
     </View>
     <View>
-      <View style={pdfUtils.borderBottom}>
+      <View style={pdfUtils.emphasizedBorderBottom}>
         <InvoiceDetailsPdf {...invoiceDetails} />
       </View>
       <View>

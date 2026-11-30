@@ -156,7 +156,7 @@ export const InvoiceTermsPdf: React.FC<InvoiceTerms> = ({
               alignItems: "flex-end",
             }}
           >
-            <View style={{ width: 132, marginBottom: 4, gap: 2 }}>
+            <View style={{ width: 150, marginBottom: 4, gap: 2 }}>
               <View
                 style={{
                   display: "flex",
