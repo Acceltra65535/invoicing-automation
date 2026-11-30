@@ -1,6 +1,5 @@
 import CustomTextInput from "@/app/component/ui/customTextInput";
 import CustomNumberInput from "@/app/component/ui/customNumberInput";
-import ImageInput from "@/app/component/ui/imageInput";
 
 export const YourDetailsForm = () => (
   <div className="pt-24">
@@ -19,7 +18,6 @@ export const YourDetailsForm = () => (
       placeholder="Pranav"
       variableName="yourName"
     />
-    <ImageInput label="Logo" variableName="yourLogo" />
     <CustomTextInput
       label="Address"
       placeholder="Whitefield Circle,12"

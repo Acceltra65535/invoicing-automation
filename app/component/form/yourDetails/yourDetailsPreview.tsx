@@ -8,7 +8,6 @@ export const YourDetailsPreview: React.FC<YourDetails> = ({
   yourCity,
   yourState,
   yourCountry,
-  yourLogo,
   yourTaxId,
   yourZip,
 }) => {
@@ -25,11 +24,7 @@ export const YourDetailsPreview: React.FC<YourDetails> = ({
         From
       </p>
       <div className="h-10 mb-3">
-        {yourLogo ? (
-          <img src={yourLogo} alt="Company Logo" className="h-10 rounded-md" />
-        ) : (
-          <div className="rounded-full bg-neutral-100 h-10 w-10 animate-pulse" />
-        )}
+        <img src="/cjtest.svg" alt="Cyberjar logo" className="h-8 w-auto" />
       </div>
       {yourName ? (
         <p className="text-2xl font-medium">{yourName}</p>

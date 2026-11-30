@@ -3,8 +3,9 @@
 "use client";
 
 import React from "react";
-import { Image, Text, View } from "@react-pdf/renderer";
+import { Text, View } from "@react-pdf/renderer";
 import { pdfContainers, pdfTypography } from "@/lib/pdfStyles";
+import { BrandLogoPdf } from "../brandLogoPdf";
 
 export const YourDetailsPDF: React.FC<YourDetails> = ({
   yourEmail,
@@ -13,7 +14,6 @@ export const YourDetailsPDF: React.FC<YourDetails> = ({
   yourCity,
   yourState,
   yourCountry,
-  yourLogo,
   yourTaxId,
   yourZip,
 }) => {
@@ -29,9 +29,7 @@ export const YourDetailsPDF: React.FC<YourDetails> = ({
       <Text style={{ ...pdfTypography.title, marginBottom: 8 }}>From</Text>
 
       <View style={pdfContainers.imageContainer}>
-        {yourLogo && (
-          <Image style={{ height: 40, borderRadius: 6 }} src={yourLogo} />
-        )}
+        <BrandLogoPdf />
       </View>
       {yourName && <Text style={pdfTypography.text2xl}>{yourName}</Text>}
       {yourEmail && (

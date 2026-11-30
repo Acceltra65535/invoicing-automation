@@ -87,12 +87,10 @@ export const DownloadInvoiceButton = () => {
                 throw new Error(`Failed to load currency flag: ${data.status}`);
               }
               const svgFlag = await data.text();
-              const [countryImageUrl, normalizedYourLogo, normalizedCompanyLogo] =
-                await Promise.all([
-                  svgToDataUri(svgFlag),
-                  normalizeLogoForPdf(yourDetails.yourLogo),
-                  normalizeLogoForPdf(companyDetails.companyLogo),
-                ]);
+              const [countryImageUrl, normalizedCompanyLogo] = await Promise.all([
+                svgToDataUri(svgFlag),
+                normalizeLogoForPdf(companyDetails.companyLogo),
+              ]);
 
               if (countryImageUrl) {
                 const blob = await pdf(
@@ -106,10 +104,7 @@ export const DownloadInvoiceButton = () => {
                         invoiceDetails={invoiceDetails}
                         invoiceTerms={invoiceTerms}
                         paymentDetails={paymentDetails}
-                        yourDetails={{
-                          ...yourDetails,
-                          yourLogo: normalizedYourLogo,
-                        }}
+                        yourDetails={yourDetails}
                         countryImageUrl={countryImageUrl}
                       />
                     </Page>

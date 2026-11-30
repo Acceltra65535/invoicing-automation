@@ -7,7 +7,6 @@ export const useData = () => {
   const yourCity = useGetValue("yourCity");
   const yourState = useGetValue("yourState");
   const yourCountry = useGetValue("yourCountry");
-  const yourLogo = useGetValue("yourLogo");
   const yourTaxId = useGetValue("yourTaxId");
   const yourZip = useGetValue("yourZip");
 
@@ -99,7 +98,6 @@ export const useData = () => {
     yourCity,
     yourState,
     yourCountry,
-    yourLogo,
     yourEmail,
     yourTaxId,
     yourZip,

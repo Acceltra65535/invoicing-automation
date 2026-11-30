@@ -17,7 +17,6 @@ interface YourDetails {
   yourCity?: string | null;
   yourState?: string | null;
   yourCountry?: string | null;
-  yourLogo?: string | null;
   yourTaxId?: string | null;
   yourZip?: string | null;
 }
