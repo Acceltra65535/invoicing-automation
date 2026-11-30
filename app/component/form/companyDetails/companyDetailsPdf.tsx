@@ -1,7 +1,6 @@
-/* eslint-disable jsx-a11y/alt-text */
 "use client";
 import React from "react";
-import { Text, View, Image } from "@react-pdf/renderer";
+import { Text, View } from "@react-pdf/renderer";
 import { pdfContainers, pdfTypography } from "@/lib/pdfStyles";
 
 export const CompanyDetailsPdf: React.FC<CompanyDetails> = ({
@@ -11,7 +10,6 @@ export const CompanyDetailsPdf: React.FC<CompanyDetails> = ({
   companyCity,
   companyState,
   companyCountry,
-  companyLogo,
   companyTaxId,
   companyZip,
 }) => {
@@ -25,11 +23,6 @@ export const CompanyDetailsPdf: React.FC<CompanyDetails> = ({
   return (
     <View style={pdfContainers.CompanyDetails}>
       <Text style={{ ...pdfTypography.title, marginBottom: 8 }}>To</Text>
-      <View style={pdfContainers.imageContainer}>
-        {companyLogo && (
-          <Image src={companyLogo} style={{ height: 40, borderRadius: 6 }} />
-        )}
-      </View>
       {companyName && (
         <Text style={{ ...pdfTypography.text2xl, flexWrap: "wrap" }}>
           {companyName}

@@ -12,28 +12,6 @@ import { svgToDataUri } from "@/lib/svgToDataUri";
 import { useEffect, useState } from "react";
 import { currencyList } from "@/lib/currency";
 
-const normalizeLogoForPdf = async (
-  logo?: string | null
-): Promise<string | null | undefined> => {
-  if (!logo) return logo;
-  if (
-    logo.startsWith("data:image/svg+xml") ||
-    logo.toLowerCase().endsWith(".svg")
-  ) {
-    try {
-      const response = await fetch(logo);
-      if (!response.ok) return undefined;
-      const svgText = await response.text();
-      const pngDataUri = await svgToDataUri(svgText);
-      return pngDataUri || undefined;
-    } catch (error) {
-      console.error("Failed to convert SVG logo for PDF:", error);
-      return undefined;
-    }
-  }
-  return logo;
-};
-
 export const DownloadInvoiceButton = () => {
   const [status, setStatus] = useState<
     "downloaded" | "downloading" | "not-downloaded"
@@ -87,20 +65,14 @@ export const DownloadInvoiceButton = () => {
                 throw new Error(`Failed to load currency flag: ${data.status}`);
               }
               const svgFlag = await data.text();
-              const [countryImageUrl, normalizedCompanyLogo] = await Promise.all([
-                svgToDataUri(svgFlag),
-                normalizeLogoForPdf(companyDetails.companyLogo),
-              ]);
+              const countryImageUrl = await svgToDataUri(svgFlag);
 
               if (countryImageUrl) {
                 const blob = await pdf(
                   <Document>
                     <Page size="A4" style={pdfContainers.page}>
                       <PdfDetails
-                        companyDetails={{
-                          ...companyDetails,
-                          companyLogo: normalizedCompanyLogo,
-                        }}
+                        companyDetails={companyDetails}
                         invoiceDetails={invoiceDetails}
                         invoiceTerms={invoiceTerms}
                         paymentDetails={paymentDetails}

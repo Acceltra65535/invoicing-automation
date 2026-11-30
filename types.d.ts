@@ -5,7 +5,6 @@ interface CompanyDetails {
   companyCity?: string | null;
   companyState?: string | null;
   companyCountry?: string | null;
-  companyLogo?: string | null;
   companyTaxId?: string | null;
   companyZip?: string | null;
 }
