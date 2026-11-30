@@ -29,9 +29,9 @@ export const PreviewDetails = ({
   <div className="overflow-x-auto">
     <div className="w-[595px] bg-white rounded-2xl border border-dashed flex flex-col">
       <InvoiceTermsPreview {...invoiceTerms} onClick={onClick} />
-      <div className="border-b  grid grid-cols-2 justify-between border-dashed">
+      <div className="border-b border-gray-300 grid grid-cols-2 justify-between border-dashed">
         <div
-          className="py-3 px-10 border-r border-dashed cursor-pointer relative group"
+          className="py-3 px-10 border-r border-gray-300 border-dashed cursor-pointer relative group"
           onClick={() => onClick && onClick("1")}
         >
           {!!onClick && (
@@ -60,7 +60,7 @@ export const PreviewDetails = ({
         </div>
       </div>
       <div className="flex flex-col justify-between">
-        <div className="border-b justify-between border-dashed">
+        <div className="border-b border-gray-300 justify-between border-dashed">
           <InvoiceDetailsPreview {...invoiceDetails} onClick={onClick} />
         </div>
         <div className="">

@@ -56,7 +56,7 @@ export const InvoiceTermsPreview: React.FC<
 
   return (
     <div
-      className="border-b pt-3.5 pb-2.5 px-10 border-dashed group cursor-pointer relative"
+      className="border-b border-gray-300 pt-3.5 pb-2.5 px-10 border-dashed group cursor-pointer relative"
       onClick={() => onClick && onClick("5")}
     >
       {!!onClick && (

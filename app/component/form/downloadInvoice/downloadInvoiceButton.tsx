@@ -182,3 +182,17 @@ Font.register({
     },
   ],
 });
+
+Font.register({
+  family: "Ioskeley Mono",
+  fonts: [
+    {
+      src: "/font/IoskeleyMono-Medium.ttf",
+      fontWeight: "medium",
+    },
+    {
+      src: "/font/IoskeleyMono-SemiBold.ttf",
+      fontWeight: "semibold",
+    },
+  ],
+});

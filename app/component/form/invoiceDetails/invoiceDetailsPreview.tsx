@@ -65,7 +65,7 @@ export const InvoiceDetailsPreview: React.FC<
           <div
             className={`grid grid-cols-2 items-center border-b ${
               index === 0 ? "border-t" : ""
-            } border-dashed mx-10 py-3`}
+            } border-gray-300 border-dashed mx-10 py-3`}
             key={index}
           >
             <p className="flex truncate text-xs font-medium text-gray-600">
@@ -103,7 +103,7 @@ export const InvoiceDetailsPreview: React.FC<
           <div />
         )}
         <div>
-          <div className="flex justify-between items-center mx-10 border-b border-dashed py-3">
+          <div className="flex justify-between items-center mx-10 border-b border-gray-300 border-dashed py-3">
             <p className="flex truncate text-xs font-medium text-gray-600">
               Subtotal
             </p>
@@ -113,7 +113,7 @@ export const InvoiceDetailsPreview: React.FC<
             </p>
           </div>
           {discountValue > 0 && (
-            <div className="flex justify-between items-center mx-10 border-b border-dashed py-3">
+            <div className="flex justify-between items-center mx-10 border-b border-gray-300 border-dashed py-3">
               <p className="flex truncate text-xs font-medium text-gray-600">
                 Discount
               </p>
@@ -124,7 +124,7 @@ export const InvoiceDetailsPreview: React.FC<
             </div>
           )}
           {taxRateValue > 0 && (
-            <div className="flex justify-between items-center mx-10 border-b border-dashed py-3">
+            <div className="flex justify-between items-center mx-10 border-b border-gray-300 border-dashed py-3">
               <p className="flex truncate text-xs font-medium text-gray-600">
                 Tax ({taxRateValue}%)
               </p>

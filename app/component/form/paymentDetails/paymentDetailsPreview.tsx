@@ -31,7 +31,7 @@ export const PaymentDetailsPreview: React.FC<
           <ChevronDown className="animate-pulse w-5 h-5 text-orange-500 -rotate-45 group-hover:block hidden absolute bottom-0 right-0 " />
         </>
       )}
-      <div className="py-4 pl-10 pr-3">
+      <div className="py-4 pl-10 pr-3 font-ioskeley-mono">
         <p className="text-[11px] text-neutral-400 font-medium uppercase mb-3">
           Bank Details
         </p>

@@ -38,6 +38,7 @@ export const PaymentDetailsPdf: React.FC<PaymentDetailsPdfProps> = ({
           paddingTop: 10,
           paddingBottom: 6,
           flexDirection: "column",
+          fontFamily: "Ioskeley Mono",
         }}
       >
         <Text style={{ paddingBottom: 8, ...pdfTypography.title }}>

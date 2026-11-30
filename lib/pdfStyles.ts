@@ -1,7 +1,7 @@
 import { StyleSheet } from '@react-pdf/renderer';
 
 const colors = {
-    gray200: '#e5e7eb',
+    gray300: '#d1d5db',
     gray400: '#9ca3af',
     gray500: '#6b7280',
     gray600: '#4b5563',
@@ -54,10 +54,10 @@ export const pdfUtils = StyleSheet.create({
         justifyContent: 'space-between',
         flexDirection: 'row',
     },
-    borderTop: { borderTop: `1px solid ${colors.gray200}`, borderTopStyle: 'dashed', },
-    borderBottom: { borderBottom: `1px solid ${colors.gray200}`, borderBottomStyle: 'dashed', },
-    borderLeft: { borderLeft: `1px solid ${colors.gray200}`, borderLeftStyle: 'dashed', },
-    borderRight: { borderRight: `1px solid ${colors.gray200}`, borderRightStyle: 'dashed', },
+    borderTop: { borderTop: `1px solid ${colors.gray300}`, borderTopStyle: 'dashed', },
+    borderBottom: { borderBottom: `1px solid ${colors.gray300}`, borderBottomStyle: 'dashed', },
+    borderLeft: { borderLeft: `1px solid ${colors.gray300}`, borderLeftStyle: 'dashed', },
+    borderRight: { borderRight: `1px solid ${colors.gray300}`, borderRightStyle: 'dashed', },
     flexRowItemCenter: {
         display: 'flex',
         alignItems: 'center',
