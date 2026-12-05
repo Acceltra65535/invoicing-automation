@@ -101,12 +101,10 @@ export const pdfContainers = StyleSheet.create({
     CompanyDetails: {
         paddingHorizontal: 40,
         paddingVertical: 10,
-        flex: 1
     },
     AccountDetails: {
         paddingHorizontal: 40,
         paddingVertical: 10,
-        flex: 1
     },
     imageContainer: {
         width: "100%",
