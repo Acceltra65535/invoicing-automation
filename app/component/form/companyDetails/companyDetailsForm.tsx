@@ -49,11 +49,11 @@ export const CompanyDetailsForm = () => (
       variableName="companyTaxId"
     />
     <p className="pb-2 pt-8 text-sm font-medium text-neutral-500">
-      Account details
+      Account usage
     </p>
     <CustomTextInput
       label="Current Wallet Balance"
-      placeholder="e.g. $25.00"
+      placeholder="e.g. 25.00"
       variableName="currentWalletBalance"
     />
     <CustomTextInput

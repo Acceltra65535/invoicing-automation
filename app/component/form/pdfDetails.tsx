@@ -42,7 +42,10 @@ export const PdfDetails = ({
         <CompanyDetailsPdf {...companyDetails} />
       </View>
       <View style={{ flex: 1 }}>
-        <AccountDetailsPdf {...accountDetails} />
+        <AccountDetailsPdf
+          {...accountDetails}
+          currency={paymentDetails.currency}
+        />
       </View>
     </View>
     <View>

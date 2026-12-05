@@ -47,7 +47,10 @@ export const PreviewDetails = ({
               <CompanyDetailsPreview {...companyDetails} />
             </div>
             <div className="px-10">
-              <AccountDetailsPreview {...accountDetails} />
+              <AccountDetailsPreview
+                {...accountDetails}
+                currency={paymentDetails.currency}
+              />
             </div>
           </div>
         </div>
