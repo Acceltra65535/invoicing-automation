@@ -31,7 +31,7 @@ export const PreviewDetails = ({
       <InvoiceTermsPreview {...invoiceTerms} onClick={onClick} />
       <div className="border-b border-gray-300 border-dashed">
         <div
-          className="py-3 border-dashed cursor-pointer relative group"
+          className="border-dashed cursor-pointer relative group"
           onClick={() => onClick && onClick("2")}
         >
           {!!onClick && (
@@ -43,10 +43,10 @@ export const PreviewDetails = ({
             </>
           )}
           <div className="grid grid-cols-2">
-            <div className="px-10 border-r border-gray-300 border-dashed">
+            <div className="px-10 py-3 border-r border-[#314159] border-dashed">
               <CompanyDetailsPreview {...companyDetails} />
             </div>
-            <div className="px-10">
+            <div className="px-10 py-3">
               <AccountDetailsPreview
                 {...accountDetails}
                 currency={paymentDetails.currency}
