@@ -48,5 +48,23 @@ export const CompanyDetailsForm = () => (
       placeholder="GSTIN 1234"
       variableName="companyTaxId"
     />
+    <p className="pb-2 pt-8 text-sm font-medium text-neutral-500">
+      Account details
+    </p>
+    <CustomTextInput
+      label="Current Wallet Balance"
+      placeholder="e.g. $25.00"
+      variableName="currentWalletBalance"
+    />
+    <CustomTextInput
+      label="Remaining Accelerated Traffic"
+      placeholder="e.g. 100 GB"
+      variableName="remainingAcceleratedTraffic"
+    />
+    <CustomTextInput
+      label="Account Status"
+      placeholder="e.g. Active"
+      variableName="accountStatus"
+    />
   </div>
 );

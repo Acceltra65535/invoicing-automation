@@ -7,6 +7,7 @@ import { useFormContext } from "react-hook-form";
 export const UserDataPreview = () => {
   const {
     companyDetails,
+    accountDetails,
     invoiceDetails,
     invoiceTerms,
     paymentDetails,
@@ -22,6 +23,7 @@ export const UserDataPreview = () => {
     <PreviewDetails
       onClick={onClick}
       companyDetails={companyDetails}
+      accountDetails={accountDetails}
       invoiceDetails={invoiceDetails}
       invoiceTerms={invoiceTerms}
       paymentDetails={paymentDetails}

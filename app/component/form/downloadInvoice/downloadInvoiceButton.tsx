@@ -18,6 +18,7 @@ export const DownloadInvoiceButton = () => {
   >("not-downloaded");
   const {
     companyDetails,
+    accountDetails,
     invoiceDetails,
     invoiceTerms,
     paymentDetails,
@@ -72,6 +73,7 @@ export const DownloadInvoiceButton = () => {
                     <Page size="A4" style={pdfContainers.page}>
                       <PdfDetails
                         companyDetails={companyDetails}
+                        accountDetails={accountDetails}
                         invoiceDetails={invoiceDetails}
                         invoiceTerms={invoiceTerms}
                         paymentDetails={paymentDetails}

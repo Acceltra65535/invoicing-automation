@@ -1,4 +1,5 @@
 import { CompanyDetailsPreview } from "@/app/component/form/companyDetails/companyDetailsPreview";
+import { AccountDetailsPreview } from "@/app/component/form/companyDetails/accountDetailsPreview";
 import { InvoiceDetailsPreview } from "@/app/component/form/invoiceDetails/invoiceDetailsPreview";
 import { InvoiceTermsPreview } from "@/app/component/form/invoiceTerms/InvoiceTermsPreview";
 import { PaymentDetailsPreview } from "@/app/component/form/paymentDetails/paymentDetailsPreview";
@@ -12,12 +13,14 @@ import { ChevronDown } from "lucide-react";
 
 export const PreviewDetails = ({
   companyDetails,
+  accountDetails,
   invoiceDetails,
   paymentDetails,
   invoiceTerms,
   onClick,
 }: {
   companyDetails: CompanyDetails;
+  accountDetails: AccountDetails;
   invoiceDetails: InvoiceItemDetails;
   paymentDetails: PaymentDetails;
   invoiceTerms: InvoiceTerms;
@@ -28,7 +31,7 @@ export const PreviewDetails = ({
       <InvoiceTermsPreview {...invoiceTerms} onClick={onClick} />
       <div className="border-b border-gray-300 border-dashed">
         <div
-          className="py-3 px-10 border-dashed cursor-pointer relative group"
+          className="py-3 border-dashed cursor-pointer relative group"
           onClick={() => onClick && onClick("2")}
         >
           {!!onClick && (
@@ -39,7 +42,14 @@ export const PreviewDetails = ({
               <ChevronDown className="animate-pulse w-5 h-5 text-orange-500 -rotate-45 group-hover:block hidden absolute bottom-0 right-0 " />
             </>
           )}
-          <CompanyDetailsPreview {...companyDetails} />
+          <div className="grid grid-cols-2">
+            <div className="px-10 border-r border-gray-300 border-dashed">
+              <CompanyDetailsPreview {...companyDetails} />
+            </div>
+            <div className="px-10">
+              <AccountDetailsPreview {...accountDetails} />
+            </div>
+          </div>
         </div>
       </div>
       <div className="flex flex-col justify-between">

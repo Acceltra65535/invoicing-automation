@@ -2,6 +2,7 @@ import { Path, Svg, View } from "@react-pdf/renderer";
 import { BrandLogoPdf } from "./brandLogoPdf";
 import { InvoiceTermsPdf } from "./invoiceTerms/InvoiceTermsPdf";
 import { CompanyDetailsPdf } from "./companyDetails/companyDetailsPdf";
+import { AccountDetailsPdf } from "./companyDetails/accountDetailsPdf";
 import { InvoiceDetailsPdf } from "./invoiceDetails/invoiceDetailsPdf";
 import { PaymentDetailsPdf } from "./paymentDetails/paymentDetailsPdf";
 import {
@@ -14,12 +15,14 @@ import { pdfUtils } from "@/lib/pdfStyles";
 
 export const PdfDetails = ({
   companyDetails,
+  accountDetails,
   invoiceDetails,
   paymentDetails,
   invoiceTerms,
   countryImageUrl,
 }: {
   companyDetails: CompanyDetails;
+  accountDetails: AccountDetails;
   invoiceDetails: InvoiceItemDetails;
   paymentDetails: PaymentDetails;
   invoiceTerms: InvoiceTerms;
@@ -27,8 +30,20 @@ export const PdfDetails = ({
 }) => (
   <View style={{ display: "flex", flexDirection: "column" }}>
     <InvoiceTermsPdf {...invoiceTerms} />
-    <View style={{ ...pdfUtils.emphasizedBorderTop, ...pdfUtils.borderBottom }}>
-      <CompanyDetailsPdf {...companyDetails} />
+    <View
+      style={{
+        display: "flex",
+        flexDirection: "row",
+        ...pdfUtils.emphasizedBorderTop,
+        ...pdfUtils.borderBottom,
+      }}
+    >
+      <View style={{ flex: 1, ...pdfUtils.borderRight }}>
+        <CompanyDetailsPdf {...companyDetails} />
+      </View>
+      <View style={{ flex: 1 }}>
+        <AccountDetailsPdf {...accountDetails} />
+      </View>
     </View>
     <View>
       <View style={pdfUtils.emphasizedBorderBottom}>

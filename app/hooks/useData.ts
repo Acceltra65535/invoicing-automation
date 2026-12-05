@@ -19,6 +19,12 @@ export const useData = () => {
   const companyTaxId = useGetValue("companyTaxId");
   const companyZip = useGetValue("companyZip");
 
+  const accountDetails = {
+    currentWalletBalance: useGetValue("currentWalletBalance"),
+    remainingAcceleratedTraffic: useGetValue("remainingAcceleratedTraffic"),
+    accountStatus: useGetValue("accountStatus"),
+  };
+
   const note = useGetValue("note");
   const discount = useGetValue("discount");
   const taxRate = useGetValue("tax");
@@ -115,6 +121,7 @@ export const useData = () => {
 
   return {
     companyDetails,
+    accountDetails,
     yourDetails,
     paymentDetails,
     invoiceTerms,

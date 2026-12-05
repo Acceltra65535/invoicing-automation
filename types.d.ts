@@ -9,6 +9,12 @@ interface CompanyDetails {
   companyZip?: string | null;
 }
 
+interface AccountDetails {
+  currentWalletBalance?: string | null;
+  remainingAcceleratedTraffic?: string | null;
+  accountStatus?: string | null;
+}
+
 interface YourDetails {
   yourEmail?: string | null;
   yourName?: string | null;
@@ -70,4 +76,5 @@ type InvoiceData = PaymentDetails &
   InvoiceTerms &
   InvoiceItemDetails &
   YourDetails &
+  AccountDetails &
   CompanyDetails;
