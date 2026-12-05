@@ -35,7 +35,7 @@ export const PdfDetails = ({
         display: "flex",
         flexDirection: "row",
         ...pdfUtils.emphasizedBorderTop,
-        ...pdfUtils.borderBottom,
+        ...pdfUtils.emphasizedBorderBottom,
       }}
     >
       <View style={{ flex: 1, ...pdfUtils.emphasizedBorderRight }}>

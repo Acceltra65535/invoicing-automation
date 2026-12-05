@@ -29,7 +29,7 @@ export const PreviewDetails = ({
   <div className="overflow-x-auto">
     <div className="w-[595px] bg-white rounded-2xl border border-dashed flex flex-col">
       <InvoiceTermsPreview {...invoiceTerms} onClick={onClick} />
-      <div className="border-b border-gray-300 border-dashed">
+      <div className="border-b border-[#314159] border-dashed">
         <div
           className="border-dashed cursor-pointer relative group"
           onClick={() => onClick && onClick("2")}
