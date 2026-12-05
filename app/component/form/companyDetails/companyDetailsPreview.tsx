@@ -22,7 +22,7 @@ export const CompanyDetailsPreview: React.FC<CompanyDetails> = ({
   return (
     <div>
       <p className="text-[11px] text-neutral-400 font-semibold uppercase pb-3.5">
-        To
+        Order To
       </p>
       {companyName ? (
         <p className="text-2xl font-medium">{companyName}</p>

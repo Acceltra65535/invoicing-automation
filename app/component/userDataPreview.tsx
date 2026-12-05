@@ -10,7 +10,6 @@ export const UserDataPreview = () => {
     invoiceDetails,
     invoiceTerms,
     paymentDetails,
-    yourDetails,
   } = useData();
   const { setValue } = useFormContext();
 
@@ -26,7 +25,6 @@ export const UserDataPreview = () => {
       invoiceDetails={invoiceDetails}
       invoiceTerms={invoiceTerms}
       paymentDetails={paymentDetails}
-      yourDetails={yourDetails}
     />
   );
 };

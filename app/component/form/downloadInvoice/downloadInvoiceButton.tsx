@@ -21,7 +21,6 @@ export const DownloadInvoiceButton = () => {
     invoiceDetails,
     invoiceTerms,
     paymentDetails,
-    yourDetails,
   } = useData();
 
   useEffect(() => {
@@ -76,7 +75,6 @@ export const DownloadInvoiceButton = () => {
                         invoiceDetails={invoiceDetails}
                         invoiceTerms={invoiceTerms}
                         paymentDetails={paymentDetails}
-                        yourDetails={yourDetails}
                         countryImageUrl={countryImageUrl}
                       />
                     </Page>

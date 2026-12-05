@@ -22,7 +22,7 @@ export const CompanyDetailsPdf: React.FC<CompanyDetails> = ({
 
   return (
     <View style={pdfContainers.CompanyDetails}>
-      <Text style={{ ...pdfTypography.title, marginBottom: 8 }}>To</Text>
+      <Text style={{ ...pdfTypography.title, marginBottom: 8 }}>Order To</Text>
       {companyName && (
         <Text style={{ ...pdfTypography.text2xl, flexWrap: "wrap" }}>
           {companyName}

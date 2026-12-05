@@ -1,6 +1,5 @@
 import { Path, Svg, View } from "@react-pdf/renderer";
 import { BrandLogoPdf } from "./brandLogoPdf";
-import { YourDetailsPDF } from "./yourDetails/yourDetailsPdf";
 import { InvoiceTermsPdf } from "./invoiceTerms/InvoiceTermsPdf";
 import { CompanyDetailsPdf } from "./companyDetails/companyDetailsPdf";
 import { InvoiceDetailsPdf } from "./invoiceDetails/invoiceDetailsPdf";
@@ -14,14 +13,12 @@ import {
 import { pdfUtils } from "@/lib/pdfStyles";
 
 export const PdfDetails = ({
-  yourDetails,
   companyDetails,
   invoiceDetails,
   paymentDetails,
   invoiceTerms,
   countryImageUrl,
 }: {
-  yourDetails: YourDetails;
   companyDetails: CompanyDetails;
   invoiceDetails: InvoiceItemDetails;
   paymentDetails: PaymentDetails;
@@ -30,15 +27,7 @@ export const PdfDetails = ({
 }) => (
   <View style={{ display: "flex", flexDirection: "column" }}>
     <InvoiceTermsPdf {...invoiceTerms} />
-    <View
-      style={{
-        display: "flex",
-        flexDirection: "row",
-        ...pdfUtils.emphasizedBorderTop,
-        ...pdfUtils.borderBottom,
-      }}
-    >
-      <YourDetailsPDF {...yourDetails} />
+    <View style={{ ...pdfUtils.emphasizedBorderTop, ...pdfUtils.borderBottom }}>
       <CompanyDetailsPdf {...companyDetails} />
     </View>
     <View>

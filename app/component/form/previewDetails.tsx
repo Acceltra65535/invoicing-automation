@@ -2,7 +2,6 @@ import { CompanyDetailsPreview } from "@/app/component/form/companyDetails/compa
 import { InvoiceDetailsPreview } from "@/app/component/form/invoiceDetails/invoiceDetailsPreview";
 import { InvoiceTermsPreview } from "@/app/component/form/invoiceTerms/InvoiceTermsPreview";
 import { PaymentDetailsPreview } from "@/app/component/form/paymentDetails/paymentDetailsPreview";
-import { YourDetailsPreview } from "@/app/component/form/yourDetails/yourDetailsPreview";
 import {
   JIS_X_0510_QR_PATH,
   JIS_X_0510_QR_VIEWBOX,
@@ -12,14 +11,12 @@ import {
 import { ChevronDown } from "lucide-react";
 
 export const PreviewDetails = ({
-  yourDetails,
   companyDetails,
   invoiceDetails,
   paymentDetails,
   invoiceTerms,
   onClick,
 }: {
-  yourDetails: YourDetails;
   companyDetails: CompanyDetails;
   invoiceDetails: InvoiceItemDetails;
   paymentDetails: PaymentDetails;
@@ -29,21 +26,7 @@ export const PreviewDetails = ({
   <div className="overflow-x-auto">
     <div className="w-[595px] bg-white rounded-2xl border border-dashed flex flex-col">
       <InvoiceTermsPreview {...invoiceTerms} onClick={onClick} />
-      <div className="border-b border-gray-300 grid grid-cols-2 justify-between border-dashed">
-        <div
-          className="py-3 px-10 border-r border-gray-300 border-dashed cursor-pointer relative group"
-          onClick={() => onClick && onClick("1")}
-        >
-          {!!onClick && (
-            <>
-              <ChevronDown className="animate-pulse w-5 h-5 text-orange-500 rotate-[135deg] group-hover:block hidden absolute top-0 left-0" />
-              <ChevronDown className="animate-pulse w-5 h-5 text-orange-500 -rotate-[135deg] group-hover:block hidden absolute top-0 right-0" />
-              <ChevronDown className="animate-pulse w-5 h-5 text-orange-500 rotate-45 group-hover:block hidden absolute bottom-0 left-0" />
-              <ChevronDown className="animate-pulse w-5 h-5 text-orange-500 -rotate-45 group-hover:block hidden absolute bottom-0 right-0 " />
-            </>
-          )}
-          <YourDetailsPreview {...yourDetails} />
-        </div>
+      <div className="border-b border-gray-300 border-dashed">
         <div
           className="py-3 px-10 border-dashed cursor-pointer relative group"
           onClick={() => onClick && onClick("2")}
