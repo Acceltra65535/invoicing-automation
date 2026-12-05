@@ -12,10 +12,14 @@ import { svgToDataUri } from "@/lib/svgToDataUri";
 import { useEffect, useState } from "react";
 import { currencyList } from "@/lib/currency";
 
+type DownloadStatus =
+  | { status: "idle" }
+  | { status: "downloading" }
+  | { status: "downloaded" }
+  | { status: "failed"; message: string };
+
 export const DownloadInvoiceButton = () => {
-  const [status, setStatus] = useState<
-    "downloaded" | "downloading" | "not-downloaded"
-  >("not-downloaded");
+  const [status, setStatus] = useState<DownloadStatus>({ status: "idle" });
   const {
     companyDetails,
     accountDetails,
@@ -25,13 +29,13 @@ export const DownloadInvoiceButton = () => {
   } = useData();
 
   useEffect(() => {
-    if (status === "downloaded") {
+    if (status.status === "downloaded") {
       const timer = setTimeout(() => {
-        setStatus("not-downloaded");
+        setStatus({ status: "idle" });
       }, 1000);
       return () => clearTimeout(timer);
     }
-  }, [status]);
+  }, [status.status]);
 
   return (
     <div className="flex h-[calc(100vh-208px)] justify-center items-center">
@@ -41,10 +45,10 @@ export const DownloadInvoiceButton = () => {
           Please review the details carefully before downloading your invoice.
         </p>
         <Button
-          disabled={status === "downloading"}
+          disabled={status.status === "downloading"}
           onClick={async () => {
             try {
-              setStatus("downloading");
+              setStatus({ status: "downloading" });
               const currencyCode = (invoiceDetails.currency || "INR").toLowerCase();
               const currencyDetails = currencyList.find(
                 (currencyDetail) =>
@@ -67,51 +71,59 @@ export const DownloadInvoiceButton = () => {
               const svgFlag = await data.text();
               const countryImageUrl = await svgToDataUri(svgFlag);
 
-              if (countryImageUrl) {
-                const blob = await pdf(
-                  <Document>
-                    <Page size="A4" style={pdfContainers.page}>
-                      <PdfDetails
-                        companyDetails={companyDetails}
-                        accountDetails={accountDetails}
-                        invoiceDetails={invoiceDetails}
-                        invoiceTerms={invoiceTerms}
-                        paymentDetails={paymentDetails}
-                        countryImageUrl={countryImageUrl}
-                      />
-                    </Page>
-                  </Document>
-                ).toBlob();
-                saveAs(blob, "invoice.pdf");
-                setStatus("downloaded");
-              } else {
-                setStatus("not-downloaded");
+              if (!countryImageUrl) {
+                throw new Error("Currency flag conversion returned no image.");
               }
+
+              const blob = await pdf(
+                <Document>
+                  <Page size="A4" style={pdfContainers.page}>
+                    <PdfDetails
+                      companyDetails={companyDetails}
+                      accountDetails={accountDetails}
+                      invoiceDetails={invoiceDetails}
+                      invoiceTerms={invoiceTerms}
+                      paymentDetails={paymentDetails}
+                      countryImageUrl={countryImageUrl}
+                    />
+                  </Page>
+                </Document>
+              ).toBlob();
+              saveAs(blob, "invoice.pdf");
+              setStatus({ status: "downloaded" });
             } catch (e) {
               console.error(e);
-              setStatus("not-downloaded");
+              setStatus({
+                status: "failed",
+                message: "We couldn't generate the invoice. Please try again.",
+              });
             }
           }}
           type="button"
           className="w-full h-12 rounded-lg text-lg"
         >
-          {status === "not-downloaded" && (
+          {(status.status === "idle" || status.status === "failed") && (
             <>
               <Download className="mr-2 h-6 w-6" /> Download Invoice
             </>
           )}
-          {status === "downloading" && (
+          {status.status === "downloading" && (
             <>
               <LoaderIcon className="mr-2 h-6 w-6 animate-spin" />{" "}
               Downloading...
             </>
           )}
-          {status === "downloaded" && (
+          {status.status === "downloaded" && (
             <>
               <CheckCircle2 className="mr-2 h-6 w-6" /> Downloaded
             </>
           )}
         </Button>
+        {status.status === "failed" && (
+          <p role="alert" className="pt-3 text-sm text-red-600">
+            {status.message}
+          </p>
+        )}
       </div>
     </div>
   );
