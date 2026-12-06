@@ -33,13 +33,16 @@ const createPdf417Vector = (payload: string): BarcodeVector => {
 export const createInvoiceBarcodeSet = ({
   customerNumber,
   orderNumber,
+  currency,
 }: {
   customerNumber?: string | null;
   orderNumber?: string | null;
+  currency?: string | null;
 }): InvoiceBarcodeSet => {
   const payload = JSON.stringify({
     "customer#": customerNumber ?? "",
     "order#": orderNumber ?? "",
+    currency: currency ?? "",
   });
   const modules = create(payload).modules;
   const quietZone = 4;

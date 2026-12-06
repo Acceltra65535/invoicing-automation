@@ -24,6 +24,7 @@ export const PreviewDetails = ({
   const barcodes = createInvoiceBarcodeSet({
     customerNumber: invoiceTerms.customerNumber,
     orderNumber: invoiceTerms.orderNumber,
+    currency: paymentDetails.currency,
   });
 
   return (
