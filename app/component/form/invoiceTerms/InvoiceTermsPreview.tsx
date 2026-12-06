@@ -1,9 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import { format, isValid } from "date-fns";
 import { ChevronDown } from "lucide-react";
+import type { InvoiceQrCode } from "@/lib/invoiceQrCode";
 import {
-  JIS_X_0510_QR_PATH,
-  JIS_X_0510_QR_VIEWBOX,
   PDF417_PATH,
   PDF417_VIEWBOX,
 } from "@/lib/headerCodes";
@@ -15,8 +14,9 @@ const formatInvoiceDate = (dateValue?: string | null): string => {
 };
 
 export const InvoiceTermsPreview: React.FC<
-  InvoiceTerms & { onClick?: (step: string) => void }
+  InvoiceTerms & { qrCode: InvoiceQrCode; onClick?: (step: string) => void }
 > = ({
+  qrCode,
   orderNumber,
   customerNumber,
   pageNumber,
@@ -145,7 +145,7 @@ export const InvoiceTermsPreview: React.FC<
               </div>
             </div>
 
-            {/* Right: PAGE#, ISSUE DATE, DUE DATE (no PKG) + JIS X 0510 QR & PDF417 2D codes */}
+            {/* Right: PAGE#, ISSUE DATE, DUE DATE (no PKG) + invoice QR & PDF417 2D codes */}
             <div className="flex flex-col items-end shrink-0">
               <div className="w-[150px] space-y-1 mb-1.5">
                 <div className="flex items-center gap-2">
@@ -183,14 +183,14 @@ export const InvoiceTermsPreview: React.FC<
               </div>
               <div
                 className="flex items-center gap-[6px]"
-                title="Temporary invalid 2D codes (JIS X 0510 & PDF417)"
+                title="Invoice QR Code and PDF417 barcode"
               >
                 <svg
-                  viewBox={JIS_X_0510_QR_VIEWBOX}
+                  viewBox={qrCode.viewBox}
                   className="w-[42px] h-[42px] shrink-0"
-                  aria-label="JIS X 0510 QR Code"
+                  aria-label="Invoice QR Code"
                 >
-                  <path d={JIS_X_0510_QR_PATH} fill="#111827" />
+                  <path d={qrCode.path} fill="#111827" />
                 </svg>
                 <svg
                   viewBox={PDF417_VIEWBOX}

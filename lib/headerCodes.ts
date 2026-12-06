@@ -1,71 +1,9 @@
 /**
- * Deterministic temporary/invalid 2D barcode vector paths following:
- * 1. JIS X 0510 (ISO/IEC 18004) Version 1 (21x21) QR Code structure
- *    (three 7x7 finder patterns, separators, timing patterns, dark module, and dummy payload modules).
- * 2. PDF417 (ISO/IEC 15438) stacked 2D barcode structure
+ * Deterministic temporary/invalid PDF417 vector path following:
+ * 1. PDF417 (ISO/IEC 15438) stacked 2D barcode structure
  *    (17-module start pattern 81111113, 14 stacked rows of 17-module 4-bar/4-space codewords,
  *    and 18-module stop pattern 711311121).
  */
-
-const buildJisX0510QrPath = (): string => {
-  const size = 21;
-  const grid: number[][] = Array.from({ length: size }, () =>
-    Array(size).fill(0)
-  );
-  const reserved: boolean[][] = Array.from({ length: size }, () =>
-    Array(size).fill(false)
-  );
-
-  const placeFinder = (ox: number, oy: number) => {
-    for (let dy = -1; dy <= 7; dy++) {
-      for (let dx = -1; dx <= 7; dx++) {
-        const x = ox + dx;
-        const y = oy + dy;
-        if (x < 0 || x >= size || y < 0 || y >= size) continue;
-        reserved[y][x] = true;
-        const inOuter = dx >= 0 && dx <= 6 && dy >= 0 && dy <= 6;
-        const onBorder = dx === 0 || dx === 6 || dy === 0 || dy === 6;
-        const inInner = dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4;
-        grid[y][x] = inOuter && (onBorder || inInner) ? 1 : 0;
-      }
-    }
-  };
-
-  placeFinder(0, 0);
-  placeFinder(size - 7, 0);
-  placeFinder(0, size - 7);
-
-  // Timing patterns (row 6 and col 6)
-  for (let i = 8; i < size - 8; i++) {
-    reserved[6][i] = true;
-    reserved[i][6] = true;
-    grid[6][i] = i % 2 === 0 ? 1 : 0;
-    grid[i][6] = i % 2 === 0 ? 1 : 0;
-  }
-
-  // Dark module per JIS X 0510
-  reserved[13][8] = true;
-  grid[13][8] = 1;
-
-  // Deterministic invalid/temporary modules for remaining cells
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      if (reserved[y][x]) continue;
-      const hash = ((x * 37 + y * 73 + x * y * 19 + 11) ^ (x + y * 5)) & 0xff;
-      grid[y][x] = hash % 3 !== 0 ? 1 : 0;
-    }
-  }
-
-  const cmds: string[] = [];
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      if (grid[y][x] === 1) {
-        cmds.push(`M${x} ${y}h1v1h-1z`);
-      }
-    }
-  }
-  return cmds.join("");
-};
 
 const buildPdf417Path = (): string => {
   const rows = 14;
@@ -120,9 +58,6 @@ const buildPdf417Path = (): string => {
 
   return cmds.join("");
 };
-
-export const JIS_X_0510_QR_VIEWBOX = "0 0 21 21";
-export const JIS_X_0510_QR_PATH = buildJisX0510QrPath();
 
 export const PDF417_VIEWBOX = "0 0 86 28";
 export const PDF417_PATH = buildPdf417Path();

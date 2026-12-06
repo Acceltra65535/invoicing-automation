@@ -3,9 +3,8 @@ import { Path, Svg, Text, View } from "@react-pdf/renderer";
 import { format, isValid } from "date-fns";
 import { BrandLogoPdf } from "../brandLogoPdf";
 import { pdfTypography } from "@/lib/pdfStyles";
+import type { InvoiceQrCode } from "@/lib/invoiceQrCode";
 import {
-  JIS_X_0510_QR_PATH,
-  JIS_X_0510_QR_VIEWBOX,
   PDF417_PATH,
   PDF417_VIEWBOX,
 } from "@/lib/headerCodes";
@@ -16,7 +15,10 @@ const formatInvoiceDate = (dateValue?: string | null): string => {
   return isValid(parsed) ? format(parsed, "do MMM yyyy") : "";
 };
 
-export const InvoiceTermsPdf: React.FC<InvoiceTerms> = ({
+export const InvoiceTermsPdf: React.FC<
+  InvoiceTerms & { qrCode: InvoiceQrCode }
+> = ({
+  qrCode,
   orderNumber,
   customerNumber,
   pageNumber,
@@ -148,7 +150,7 @@ export const InvoiceTermsPdf: React.FC<InvoiceTerms> = ({
             </View>
           </View>
 
-          {/* Right: PAGE, ISSUE DATE, DUE DATE (no PKG) + JIS X 0510 QR & PDF417 2D codes */}
+          {/* Right: PAGE, ISSUE DATE, DUE DATE (no PKG) + invoice QR & PDF417 2D codes */}
           <View
             style={{
               display: "flex",
@@ -211,8 +213,8 @@ export const InvoiceTermsPdf: React.FC<InvoiceTerms> = ({
                 gap: 6,
               }}
             >
-              <Svg viewBox={JIS_X_0510_QR_VIEWBOX} width={42} height={42}>
-                <Path d={JIS_X_0510_QR_PATH} fill="#111827" />
+              <Svg viewBox={qrCode.viewBox} width={42} height={42}>
+                <Path d={qrCode.path} fill="#111827" />
               </Svg>
               <Svg viewBox={PDF417_VIEWBOX} width={84} height={42}>
                 <Path d={PDF417_PATH} fill="#111827" />
