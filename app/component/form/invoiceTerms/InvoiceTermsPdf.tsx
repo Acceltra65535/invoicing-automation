@@ -181,7 +181,7 @@ export const InvoiceTermsPdf: React.FC<
                 <Text style={{ ...pdfTypography.title, fontSize: 9, width: 60 }}>
                   ISSUE DATE
                 </Text>
-                <Text style={{ ...pdfTypography.subTitle, fontSize: 10, flex: 1, textAlign: "right" }}>
+                <Text style={{ ...pdfTypography.subTitle, fontFamily: "Ioskeley Mono", fontSize: 10, flex: 1, textAlign: "right" }}>
                   {formattedIssueDate || "-"}
                 </Text>
               </View>
@@ -196,7 +196,7 @@ export const InvoiceTermsPdf: React.FC<
                 <Text style={{ ...pdfTypography.title, fontSize: 9, width: 60 }}>
                   DUE DATE
                 </Text>
-                <Text style={{ ...pdfTypography.subTitle, fontSize: 10, flex: 1, textAlign: "right" }}>
+                <Text style={{ ...pdfTypography.subTitle, fontFamily: "Ioskeley Mono", fontSize: 10, flex: 1, textAlign: "right" }}>
                   {formattedDueDate || "-"}
                 </Text>
               </View>

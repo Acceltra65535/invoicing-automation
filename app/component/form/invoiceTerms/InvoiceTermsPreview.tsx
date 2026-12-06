@@ -157,7 +157,7 @@ export const InvoiceTermsPreview: React.FC<
                     ISSUE DATE
                   </span>
                   {formattedIssueDate ? (
-                    <span className="font-medium text-xs text-neutral-800 text-right flex-1">
+                    <span className="font-ioskeley-mono font-medium text-xs text-neutral-800 text-right flex-1">
                       {formattedIssueDate}
                     </span>
                   ) : (
@@ -169,7 +169,7 @@ export const InvoiceTermsPreview: React.FC<
                     DUE DATE
                   </span>
                   {formattedDueDate ? (
-                    <span className="font-medium text-xs text-neutral-800 text-right flex-1">
+                    <span className="font-ioskeley-mono font-medium text-xs text-neutral-800 text-right flex-1">
                       {formattedDueDate}
                     </span>
                   ) : (
