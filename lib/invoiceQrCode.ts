@@ -1,17 +1,42 @@
 import { create } from "qrcode";
+import bwipjs from "bwip-js/browser";
 
-export interface InvoiceQrCode {
+export interface BarcodeVector {
   viewBox: string;
   path: string;
 }
 
-export const createInvoiceQrCode = ({
+export interface InvoiceBarcodeSet {
+  qrCode: BarcodeVector;
+  pdf417Code: BarcodeVector;
+}
+
+const createPdf417Vector = (payload: string): BarcodeVector => {
+  const svg = bwipjs.toSVG({
+    bcid: "pdf417",
+    text: payload,
+    includetext: false,
+    scaleX: 1,
+    scaleY: 1,
+    padding: 2,
+  });
+  const viewBox = svg.match(/\bviewBox="([^"]+)"/)?.[1];
+  const path = svg.match(/<path\b[^>]*\bd="([^"]+)"/)?.[1];
+
+  if (!viewBox || !path) {
+    throw new Error("PDF417 encoder returned an invalid SVG.");
+  }
+
+  return { viewBox, path };
+};
+
+export const createInvoiceBarcodeSet = ({
   customerNumber,
   orderNumber,
 }: {
   customerNumber?: string | null;
   orderNumber?: string | null;
-}): InvoiceQrCode => {
+}): InvoiceBarcodeSet => {
   const payload = JSON.stringify({
     "customer#": customerNumber ?? "",
     "order#": orderNumber ?? "",
@@ -30,7 +55,10 @@ export const createInvoiceQrCode = ({
 
   const viewBoxSize = modules.size + quietZone * 2;
   return {
-    viewBox: `0 0 ${viewBoxSize} ${viewBoxSize}`,
-    path: path.join(""),
+    qrCode: {
+      viewBox: `0 0 ${viewBoxSize} ${viewBoxSize}`,
+      path: path.join(""),
+    },
+    pdf417Code: createPdf417Vector(payload),
   };
 };

@@ -3,8 +3,7 @@ import { AccountDetailsPreview } from "@/app/component/form/companyDetails/accou
 import { InvoiceDetailsPreview } from "@/app/component/form/invoiceDetails/invoiceDetailsPreview";
 import { InvoiceTermsPreview } from "@/app/component/form/invoiceTerms/InvoiceTermsPreview";
 import { PaymentDetailsPreview } from "@/app/component/form/paymentDetails/paymentDetailsPreview";
-import { PDF417_PATH, PDF417_VIEWBOX } from "@/lib/headerCodes";
-import { createInvoiceQrCode } from "@/lib/invoiceQrCode";
+import { createInvoiceBarcodeSet } from "@/lib/invoiceQrCode";
 import { ChevronDown } from "lucide-react";
 
 export const PreviewDetails = ({
@@ -22,7 +21,7 @@ export const PreviewDetails = ({
   invoiceTerms: InvoiceTerms;
   onClick?: (step: string) => void;
 }) => {
-  const qrCode = createInvoiceQrCode({
+  const barcodes = createInvoiceBarcodeSet({
     customerNumber: invoiceTerms.customerNumber,
     orderNumber: invoiceTerms.orderNumber,
   });
@@ -32,7 +31,7 @@ export const PreviewDetails = ({
       <div className="w-[595px] bg-white rounded-2xl border border-dashed flex flex-col">
         <InvoiceTermsPreview
           {...invoiceTerms}
-          qrCode={qrCode}
+          barcodes={barcodes}
           onClick={onClick}
         />
         <div className="border-b border-[#314159] border-dashed">
@@ -81,19 +80,18 @@ export const PreviewDetails = ({
             title="Invoice QR Code and PDF417 barcode"
           >
             <svg
-              viewBox={qrCode.viewBox}
+              viewBox={barcodes.qrCode.viewBox}
               className="w-[42px] h-[42px] shrink-0"
               aria-label="Invoice QR Code"
             >
-              <path d={qrCode.path} fill="#111827" />
+              <path d={barcodes.qrCode.path} fill="#111827" />
             </svg>
             <svg
-              viewBox={PDF417_VIEWBOX}
+              viewBox={barcodes.pdf417Code.viewBox}
               className="w-[84px] h-[42px] shrink-0"
-              preserveAspectRatio="none"
               aria-label="PDF417 2D Barcode"
             >
-              <path d={PDF417_PATH} fill="#111827" />
+              <path d={barcodes.pdf417Code.path} fill="#111827" />
             </svg>
           </div>
         </div>

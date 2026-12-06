@@ -5,9 +5,8 @@ import { CompanyDetailsPdf } from "./companyDetails/companyDetailsPdf";
 import { AccountDetailsPdf } from "./companyDetails/accountDetailsPdf";
 import { InvoiceDetailsPdf } from "./invoiceDetails/invoiceDetailsPdf";
 import { PaymentDetailsPdf } from "./paymentDetails/paymentDetailsPdf";
-import { PDF417_PATH, PDF417_VIEWBOX } from "@/lib/headerCodes";
 import { pdfUtils } from "@/lib/pdfStyles";
-import { createInvoiceQrCode } from "@/lib/invoiceQrCode";
+import { createInvoiceBarcodeSet } from "@/lib/invoiceQrCode";
 
 export const PdfDetails = ({
   companyDetails,
@@ -24,14 +23,14 @@ export const PdfDetails = ({
   invoiceTerms: InvoiceTerms;
   countryImageUrl: string;
 }) => {
-  const qrCode = createInvoiceQrCode({
+  const barcodes = createInvoiceBarcodeSet({
     customerNumber: invoiceTerms.customerNumber,
     orderNumber: invoiceTerms.orderNumber,
   });
 
   return (
     <View style={{ display: "flex", flexDirection: "column" }}>
-      <InvoiceTermsPdf {...invoiceTerms} qrCode={qrCode} />
+      <InvoiceTermsPdf {...invoiceTerms} barcodes={barcodes} />
       <View
         style={{
           display: "flex",
@@ -82,11 +81,16 @@ export const PdfDetails = ({
             gap: 6,
           }}
         >
-          <Svg viewBox={qrCode.viewBox} width={42} height={42}>
-            <Path d={qrCode.path} fill="#111827" />
+          <Svg viewBox={barcodes.qrCode.viewBox} width={42} height={42}>
+            <Path d={barcodes.qrCode.path} fill="#111827" />
           </Svg>
-          <Svg viewBox={PDF417_VIEWBOX} width={84} height={42}>
-            <Path d={PDF417_PATH} fill="#111827" />
+          <Svg
+            viewBox={barcodes.pdf417Code.viewBox}
+            width={84}
+            height={42}
+            preserveAspectRatio="xMidYMid meet"
+          >
+            <Path d={barcodes.pdf417Code.path} fill="#111827" />
           </Svg>
         </View>
       </View>

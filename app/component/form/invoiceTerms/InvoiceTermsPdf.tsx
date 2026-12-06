@@ -3,11 +3,7 @@ import { Path, Svg, Text, View } from "@react-pdf/renderer";
 import { format, isValid } from "date-fns";
 import { BrandLogoPdf } from "../brandLogoPdf";
 import { pdfTypography } from "@/lib/pdfStyles";
-import type { InvoiceQrCode } from "@/lib/invoiceQrCode";
-import {
-  PDF417_PATH,
-  PDF417_VIEWBOX,
-} from "@/lib/headerCodes";
+import type { InvoiceBarcodeSet } from "@/lib/invoiceQrCode";
 
 const formatInvoiceDate = (dateValue?: string | null): string => {
   if (!dateValue) return "";
@@ -16,9 +12,9 @@ const formatInvoiceDate = (dateValue?: string | null): string => {
 };
 
 export const InvoiceTermsPdf: React.FC<
-  InvoiceTerms & { qrCode: InvoiceQrCode }
+  InvoiceTerms & { barcodes: InvoiceBarcodeSet }
 > = ({
-  qrCode,
+  barcodes,
   orderNumber,
   customerNumber,
   pageNumber,
@@ -213,11 +209,16 @@ export const InvoiceTermsPdf: React.FC<
                 gap: 6,
               }}
             >
-              <Svg viewBox={qrCode.viewBox} width={42} height={42}>
-                <Path d={qrCode.path} fill="#111827" />
+              <Svg viewBox={barcodes.qrCode.viewBox} width={42} height={42}>
+                <Path d={barcodes.qrCode.path} fill="#111827" />
               </Svg>
-              <Svg viewBox={PDF417_VIEWBOX} width={84} height={42}>
-                <Path d={PDF417_PATH} fill="#111827" />
+              <Svg
+                viewBox={barcodes.pdf417Code.viewBox}
+                width={84}
+                height={42}
+                preserveAspectRatio="xMidYMid meet"
+              >
+                <Path d={barcodes.pdf417Code.path} fill="#111827" />
               </Svg>
             </View>
           </View>

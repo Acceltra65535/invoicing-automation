@@ -1,11 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { format, isValid } from "date-fns";
 import { ChevronDown } from "lucide-react";
-import type { InvoiceQrCode } from "@/lib/invoiceQrCode";
-import {
-  PDF417_PATH,
-  PDF417_VIEWBOX,
-} from "@/lib/headerCodes";
+import type { InvoiceBarcodeSet } from "@/lib/invoiceQrCode";
 
 const formatInvoiceDate = (dateValue?: string | null): string => {
   if (!dateValue) return "";
@@ -14,9 +10,9 @@ const formatInvoiceDate = (dateValue?: string | null): string => {
 };
 
 export const InvoiceTermsPreview: React.FC<
-  InvoiceTerms & { qrCode: InvoiceQrCode; onClick?: (step: string) => void }
+  InvoiceTerms & { barcodes: InvoiceBarcodeSet; onClick?: (step: string) => void }
 > = ({
-  qrCode,
+  barcodes,
   orderNumber,
   customerNumber,
   pageNumber,
@@ -186,19 +182,18 @@ export const InvoiceTermsPreview: React.FC<
                 title="Invoice QR Code and PDF417 barcode"
               >
                 <svg
-                  viewBox={qrCode.viewBox}
+                  viewBox={barcodes.qrCode.viewBox}
                   className="w-[42px] h-[42px] shrink-0"
                   aria-label="Invoice QR Code"
                 >
-                  <path d={qrCode.path} fill="#111827" />
+                  <path d={barcodes.qrCode.path} fill="#111827" />
                 </svg>
                 <svg
-                  viewBox={PDF417_VIEWBOX}
+                  viewBox={barcodes.pdf417Code.viewBox}
                   className="w-[84px] h-[42px] shrink-0"
-                  preserveAspectRatio="none"
                   aria-label="PDF417 2D Barcode"
                 >
-                  <path d={PDF417_PATH} fill="#111827" />
+                  <path d={barcodes.pdf417Code.path} fill="#111827" />
                 </svg>
               </div>
             </div>
