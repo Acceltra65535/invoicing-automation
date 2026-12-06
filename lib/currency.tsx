@@ -15,6 +15,7 @@ import {
   GB,
   FlagComponent,
   ID,
+  SG,
 } from "country-flag-icons/react/1x1";
 
 export const currencyList: {
@@ -207,6 +208,18 @@ export const currencyList: {
       currencyShortForm: "IDR",
       icon: ID,
       iconName: "ID",
+    },
+  },
+  {
+    value: "SGD",
+    label: "SGD",
+    details: {
+      country: "Singapore",
+      currencySymbol: "S$",
+      currencyName: "Singapore Dollar",
+      currencyShortForm: "SGD",
+      icon: SG,
+      iconName: "SG",
     },
   },
 ];
